@@ -15,8 +15,8 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 @Mixin(Screen.class)
 public abstract class ScreenMixin {
     @Inject(method = "extractRenderStateWithTooltipAndSubtitles",
-            at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/GuiGraphicsExtractor;extractDeferredElements(IIF)V"))
-    private void beezzcraft$wheel(GuiGraphicsExtractor g, int mx, int my, float delta, CallbackInfo ci) {
-        BeezzCraft.renderWheel((Screen) (Object) this, g, mx, my);
+            at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/GuiGraphicsExtractor;extractDeferredElements()V"))
+    private void beezzcraft$wheel(GuiGraphicsExtractor g, CallbackInfo ci) {
+        BeezzCraft.renderWheel((Screen) (Object) this, g, g.mouseX(), g.mouseY());
     }
 }

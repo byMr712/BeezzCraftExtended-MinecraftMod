@@ -174,7 +174,7 @@ final class Crafter {
             return;
         }
         Config.get().crafted(o.itemId());
-        if (Config.get().sound) mc.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK, 1.4f));
+        if (Config.get().sound) mc.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK));
         current.left -= times;
         if (current.all || current.left <= 0 || !current.queued) jobs.remove(current); // a click does what it can, once
         current = null;

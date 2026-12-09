@@ -150,10 +150,11 @@ public final class BeezzCraft {
             return false;
         }
         boolean panel = Panel.click(screen, mx, my, button); // the gear, its settings and the queue (top left)
-        if (Boolean.getBoolean("beezzcraft.debug")) LOG.info("click button={} alt={} slot={}", button, alt, ((AbstractContainerScreenAccessor) screen).beezzcraft$hoveredSlot());
+        if (Boolean.getBoolean("beezzcraft.debug")) LOG.info("click button={} alt={} slot={}", button, alt, ((AbstractContainerScreenAccessor) screen).beezzcraft$hoveredSlotWidget());
         if (BeezzCraftKeys.modifierDown()
                 && button == (Config.get().functionalClick == 0 ? InputConstants.MOUSE_BUTTON_LEFT : InputConstants.MOUSE_BUTTON_RIGHT)) {
-            Slot slot = ((AbstractContainerScreenAccessor) screen).beezzcraft$hoveredSlot();
+            var widget = ((AbstractContainerScreenAccessor) screen).beezzcraft$hoveredSlotWidget();
+            Slot slot = widget == null ? null : widget.slot();
             if (slot != null && slot.hasItem()) {
                 open(screen, slot.getItem(), mx, my);
                 return false;
@@ -203,7 +204,8 @@ public final class BeezzCraft {
     /** Opens the wheel on the item under the cursor, used by the "functional key only" mode. */
     public static boolean openHovered(AbstractContainerScreen<?> screen) {
         if (!Config.get().enabled) return false;
-        Slot slot = ((AbstractContainerScreenAccessor) screen).beezzcraft$hoveredSlot();
+        var widget = ((AbstractContainerScreenAccessor) screen).beezzcraft$hoveredSlotWidget();
+        Slot slot = widget == null ? null : widget.slot();
         if (slot == null || !slot.hasItem()) return false;
         open(screen, slot.getItem(), screen.width / 2f, screen.height / 2f);
         return true;

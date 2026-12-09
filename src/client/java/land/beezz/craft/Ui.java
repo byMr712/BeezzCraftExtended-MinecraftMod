@@ -1,8 +1,9 @@
 package land.beezz.craft;
 
+import land.beezz.craft.mixin.GuiGraphicsExtractorAccessor;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.ItemStack;
@@ -23,12 +24,23 @@ final class Ui {
         return Identifier.fromNamespaceAndPath("beezzcraft", "textures/gui/" + name + ".png");
     }
 
+    /** The 26.4 replacement for blit(..., color): same rectangle/UV order, tinted through innerBlit. */
+    static void tinted(GuiGraphicsExtractor g, Identifier tex, int x, int y, int u, int v,
+                       int w, int h, int uw, int vh, int tw, int th, int color) {
+        if (tw == 0 || th == 0) return;
+        float u0 = (float) u / tw;
+        float u1 = (float) (u + uw) / tw;
+        float v0 = (float) v / th;
+        float v1 = (float) (v + vh) / th;
+        ((GuiGraphicsExtractorAccessor) g).beezzcraft$innerBlit(
+                GuiPipeline.TEXTURED, tex, x, x + w, y, y + h, u0, u1, v0, v1, color);
+    }
+
     /** A filled rectangle drawn as a textured quad (plain fills can land under the screen picture). */
     static void rect(GuiGraphicsExtractor g, int x, int y, int w, int h, int color) {
         if (w <= 0 || h <= 0) return;
         ModResources.texture(WHITE);
-        ModResources.texture(WHITE);
-        g.blit(RenderPipelines.GUI_TEXTURED, WHITE, x, y, 0, 0, w, h, 16, 16, 16, 16, color);
+        tinted(g, WHITE, x, y, 0, 0, w, h, 16, 16, 16, 16, color);
     }
 
     /** Rectangle with 2 px rounded corners. */
@@ -56,8 +68,7 @@ final class Ui {
 
     static void icon(GuiGraphicsExtractor g, Identifier tex, int x, int y, int size, int color) {
         ModResources.texture(tex);
-        ModResources.texture(tex);
-        g.blit(RenderPipelines.GUI_TEXTURED, tex, x, y, 0, 0, size, size, 32, 32, 32, 32, color);
+        tinted(g, tex, x, y, 0, 0, size, size, 32, 32, 32, 32, color);
     }
 
     /** A keyboard key cap with its name, e.g. Ctrl. @return its width */

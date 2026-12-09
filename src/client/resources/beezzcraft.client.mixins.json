@@ -4,9 +4,10 @@
   "compatibilityLevel": "JAVA_25",
   "client": [
     "AbstractContainerScreenAccessor",
-    "AbstractContainerScreenMixin",
     "ContainerScreenMixin",
+    "ContainerScrollMixin",
     "EarlyClickMixin",
+    "GuiGraphicsExtractorAccessor",
     "HudMixin",
     "MinecraftMixin",
     "KeyMappingAccessor",
@@ -14,7 +15,7 @@
     "OptionsAccessor",
     "OptionsMixin",
     "ScreenMixin",
-    "RecipeBookTooltipMixin"
+    "SlotWidgetMixin"
   ],
   "injectors": { "defaultRequire": 1 }
 }

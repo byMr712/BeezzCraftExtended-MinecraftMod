@@ -206,8 +206,8 @@ public final class BeezzCraftConfigScreen extends Screen {
     }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
-        super.extractRenderState(graphics, mouseX, mouseY, partialTick);
+    public void extractRenderState(GuiGraphicsExtractor graphics) {
+        super.extractRenderState(graphics);
         graphics.centeredText(this.font, this.title, this.width / 2, 14, 0xFFFFFF);
     }
 
@@ -226,7 +226,7 @@ public final class BeezzCraftConfigScreen extends Screen {
         }
 
         @Override
-        protected void extractContents(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
+        protected void extractContents(GuiGraphicsExtractor graphics) {
             extractDefaultSprite(graphics);
             Font font = Minecraft.getInstance().font;
             graphics.centeredText(font, getMessage(), getX() + getWidth() / 2,
@@ -234,10 +234,10 @@ public final class BeezzCraftConfigScreen extends Screen {
         }
 
         @Override
-        protected void extractTooltipForNextRenderPass(GuiGraphicsExtractor graphics, int mouseX, int mouseY) {
+        protected void extractTooltipForNextRenderPass(GuiGraphicsExtractor graphics) {
             List<FormattedCharSequence> lines = tooltip.get();
             if (isHovered() && !lines.isEmpty()) {
-                graphics.setTooltipForNextFrame(Minecraft.getInstance().font, lines, mouseX, mouseY);
+                graphics.setTooltipForNextFrame(Minecraft.getInstance().font, lines, graphics.mouseX(), graphics.mouseY());
             }
         }
     }

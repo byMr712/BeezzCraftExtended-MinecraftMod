@@ -1,7 +1,6 @@
 package land.beezz.craft.mixin;
 
 import land.beezz.craft.BeezzCraft;
-import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.Hud;
 import org.spongepowered.asm.mixin.Mixin;
@@ -14,7 +13,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 public class HudMixin {
 
     @Inject(method = "extractRenderState", at = @At("TAIL"))
-    private void beezzcraft$hud(GuiGraphicsExtractor g, DeltaTracker delta, CallbackInfo ci) {
+    private void beezzcraft$hud(GuiGraphicsExtractor g, CallbackInfo ci) {
         BeezzCraft.hud(g);
     }
 }

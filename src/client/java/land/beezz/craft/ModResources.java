@@ -1,9 +1,13 @@
 package land.beezz.craft;
 
 import com.mojang.blaze3d.platform.NativeImage;
+import com.mojang.blaze3d.systems.RenderSystem;
+import com.mojang.renderpearl.api.textures.FilterMode;
+import com.mojang.renderpearl.api.textures.GpuSampler;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.renderer.texture.DynamicTexture;
+import net.minecraft.client.renderer.texture.ExternalTextureProvider;
 import net.minecraft.client.renderer.texture.TextureManager;
+import net.minecraft.client.renderer.texture.TextureResources;
 import net.minecraft.resources.Identifier;
 
 import java.io.IOException;
@@ -13,13 +17,13 @@ import java.util.Map;
 
 /** Loads the mod's GUI textures from the JAR itself; Fabric API's resource loader is not a dependency. */
 final class ModResources {
-    private static final Map<Identifier, DynamicTexture> TEXTURES = new HashMap<>();
+    private static final Map<Identifier, TextureResources> TEXTURES = new HashMap<>();
 
     private ModResources() {}
 
     static void texture(Identifier id) {
         TextureManager manager = Minecraft.getInstance().getTextureManager();
-        DynamicTexture ours = TEXTURES.get(id);
+        TextureResources ours = TEXTURES.get(id);
         if (ours != null && manager.getTexture(id) == ours) return;
         String path = "/assets/" + id.getNamespace() + "/" + id.getPath();
         try (InputStream in = ModResources.class.getResourceAsStream(path)) {
@@ -28,8 +32,9 @@ final class ModResources {
                 return;
             }
             NativeImage image = NativeImage.read(in);
-            DynamicTexture texture = new DynamicTexture(() -> "beezzcraft:" + id, image);
-            manager.register(id, texture);
+            GpuSampler sampler = RenderSystem.getSamplerCache().getClampToEdge(FilterMode.NEAREST);
+            TextureResources texture = TextureResources.from2dImage(() -> "beezzcraft:" + id, image, sampler);
+            manager.registerProvider(id, new ExternalTextureProvider(texture));
             TEXTURES.put(id, texture);
         } catch (IOException e) {
             BeezzCraft.LOG.warn("BeezzCraft: cannot load texture {}: {}", path, e.toString());
