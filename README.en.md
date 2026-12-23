@@ -10,7 +10,7 @@
 <div align="center">
 
 ![Java 25+](https://img.shields.io/badge/Java-25+-blue.svg)
-![Minecraft](https://img.shields.io/badge/Minecraft-26.4-blue.svg)
+![Minecraft](https://img.shields.io/badge/Minecraft-26.4.1-blue.svg)
 ![Fabric](https://img.shields.io/badge/Loader-Fabric-blue.svg)
 ![NeoForge](https://img.shields.io/badge/Loader-NeoForge-blue.svg)
 ![License](https://img.shields.io/badge/License-MIT-blue.svg)
@@ -182,8 +182,8 @@ JDK 25 or newer is required.
 
 The command builds both files into `build/libs/`:
 
-- `BeezzCraftExtended-Fabric-26.4-v1.1.2.jar`
-- `BeezzCraftExtended-NeoForge-26.4-v1.1.2.jar`
+- `BeezzCraftExtended-Fabric-26.4.1-v1.1.2.jar`
+- `BeezzCraftExtended-NeoForge-26.4.1-v1.1.2.jar`
 
 Client game tests with screenshots are available on 1.21.4 – 1.21.11 and 26.1 – 26.4.1; Fabric API has no client-gametest module for 1.21 – 1.21.3.
 
@@ -198,4 +198,4 @@ Client game tests with screenshots are available on 1.21.4 – 1.21.11 and 26.1 
 *   **Original mod:** BeezzLand ([erkinpaw](https://github.com/erkinpaw/beezzcraft)).
 *   **Port to Fabric/NeoForge for 1.21–26.4.1:** [Mr712](https://github.com/byMr712/BeezzCraftExtended-MinecraftMod).
 *   **GitHub:** [BeezzCraftExtended-MinecraftMod](https://github.com/byMr712/BeezzCraftExtended-MinecraftMod).
-*   Distributed under the [MIT License](https://github.com/byMr712/BeezzCraftExtended-MinecraftMod/blob/26.4/LICENSE).
+*   Distributed under the [MIT License](https://github.com/byMr712/BeezzCraftExtended-MinecraftMod/blob/26.4.1/LICENSE).

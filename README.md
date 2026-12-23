@@ -10,7 +10,7 @@
 <div align="center">
 
 ![Java 25+](https://img.shields.io/badge/Java-25+-blue.svg)
-![Minecraft](https://img.shields.io/badge/Minecraft-26.4-blue.svg)
+![Minecraft](https://img.shields.io/badge/Minecraft-26.4.1-blue.svg)
 ![Fabric](https://img.shields.io/badge/Loader-Fabric-blue.svg)
 ![NeoForge](https://img.shields.io/badge/Loader-NeoForge-blue.svg)
 ![License](https://img.shields.io/badge/License-MIT-blue.svg)
@@ -182,8 +182,8 @@ Mod Menu необязателен; установите его, чтобы по�
 
 Команда собирает оба файла в `build/libs/`:
 
-- `BeezzCraftExtended-Fabric-26.4-v1.1.2.jar`
-- `BeezzCraftExtended-NeoForge-26.4-v1.1.2.jar`
+- `BeezzCraftExtended-Fabric-26.4.1-v1.1.2.jar`
+- `BeezzCraftExtended-NeoForge-26.4.1-v1.1.2.jar`
 
 Игровые тесты со скриншотами доступны в ветках 1.21.4 – 1.21.11 и 26.1 – 26.4.1; в Fabric API для 1.21 – 1.21.3 нет client-gametest модуля.
 
@@ -198,4 +198,4 @@ Mod Menu необязателен; установите его, чтобы по�
 *   **Оригинальный мод:** BeezzLand ([erkinpaw](https://github.com/erkinpaw/beezzcraft)).
 *   **Порт на Fabric/NeoForge для 1.21–26.4.1:** [Mr712](https://github.com/byMr712/BeezzCraftExtended-MinecraftMod).
 *   **GitHub:** [BeezzCraftExtended-MinecraftMod](https://github.com/byMr712/BeezzCraftExtended-MinecraftMod).
-*   Распространяется по [лицензии MIT](https://github.com/byMr712/BeezzCraftExtended-MinecraftMod/blob/26.4/LICENSE).
+*   Распространяется по [лицензии MIT](https://github.com/byMr712/BeezzCraftExtended-MinecraftMod/blob/26.4.1/LICENSE).
