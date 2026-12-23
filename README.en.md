@@ -156,7 +156,7 @@ Settings are stored in `config/beezzcraft.json` and can be edited in-game from t
 
 The mod is available for **Fabric** and **NeoForge**:
 
-*   **26.4, 26.3, 26.2, 26.1.2, 26.1.1, 26.1**
+*   **26.4.1, 26.4, 26.3, 26.2, 26.1.2, 26.1.1, 26.1**
 *   **1.21.11, 1.21.10, 1.21.9, 1.21.8, 1.21.7, 1.21.6**
 *   **1.21.5, 1.21.4, 1.21.3, 1.21.2, 1.21.1, 1.21**
 
@@ -185,7 +185,7 @@ The command builds both files into `build/libs/`:
 - `BeezzCraftExtended-Fabric-26.4-v1.1.2.jar`
 - `BeezzCraftExtended-NeoForge-26.4-v1.1.2.jar`
 
-Client game tests with screenshots are available on 1.21.4 – 1.21.11 and 26.1 – 26.4; Fabric API has no client-gametest module for 1.21 – 1.21.3.
+Client game tests with screenshots are available on 1.21.4 – 1.21.11 and 26.1 – 26.4.1; Fabric API has no client-gametest module for 1.21 – 1.21.3.
 
 ## Links
 
@@ -196,6 +196,6 @@ Client game tests with screenshots are available on 1.21.4 – 1.21.11 and 26.1 
 ## Credits & License
 
 *   **Original mod:** BeezzLand ([erkinpaw](https://github.com/erkinpaw/beezzcraft)).
-*   **Port to Fabric/NeoForge for 1.21–26.4:** [Mr712](https://github.com/byMr712/BeezzCraftExtended-MinecraftMod).
+*   **Port to Fabric/NeoForge for 1.21–26.4.1:** [Mr712](https://github.com/byMr712/BeezzCraftExtended-MinecraftMod).
 *   **GitHub:** [BeezzCraftExtended-MinecraftMod](https://github.com/byMr712/BeezzCraftExtended-MinecraftMod).
 *   Distributed under the [MIT License](https://github.com/byMr712/BeezzCraftExtended-MinecraftMod/blob/26.4/LICENSE).

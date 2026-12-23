@@ -156,7 +156,7 @@
 
 Мод доступен для **Fabric** и **NeoForge**:
 
-*   **26.4, 26.3, 26.2, 26.1.2, 26.1.1, 26.1**
+*   **26.4.1, 26.4, 26.3, 26.2, 26.1.2, 26.1.1, 26.1**
 *   **1.21.11, 1.21.10, 1.21.9, 1.21.8, 1.21.7, 1.21.6**
 *   **1.21.5, 1.21.4, 1.21.3, 1.21.2, 1.21.1, 1.21**
 
@@ -185,7 +185,7 @@ Mod Menu необязателен; установите его, чтобы по�
 - `BeezzCraftExtended-Fabric-26.4-v1.1.2.jar`
 - `BeezzCraftExtended-NeoForge-26.4-v1.1.2.jar`
 
-Игровые тесты со скриншотами доступны в ветках 1.21.4 – 1.21.11 и 26.1 – 26.4; в Fabric API для 1.21 – 1.21.3 нет client-gametest модуля.
+Игровые тесты со скриншотами доступны в ветках 1.21.4 – 1.21.11 и 26.1 – 26.4.1; в Fabric API для 1.21 – 1.21.3 нет client-gametest модуля.
 
 ## Ссылки
 
@@ -196,6 +196,6 @@ Mod Menu необязателен; установите его, чтобы по�
 ## Авторы и лицензии
 
 *   **Оригинальный мод:** BeezzLand ([erkinpaw](https://github.com/erkinpaw/beezzcraft)).
-*   **Порт на Fabric/NeoForge для 1.21–26.4:** [Mr712](https://github.com/byMr712/BeezzCraftExtended-MinecraftMod).
+*   **Порт на Fabric/NeoForge для 1.21–26.4.1:** [Mr712](https://github.com/byMr712/BeezzCraftExtended-MinecraftMod).
 *   **GitHub:** [BeezzCraftExtended-MinecraftMod](https://github.com/byMr712/BeezzCraftExtended-MinecraftMod).
 *   Распространяется по [лицензии MIT](https://github.com/byMr712/BeezzCraftExtended-MinecraftMod/blob/26.4/LICENSE).
