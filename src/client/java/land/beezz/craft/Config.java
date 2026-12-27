@@ -32,7 +32,7 @@ final class Config {
     /** Show what the craft queue still needs (in the inventory and on the screen while playing). */
     boolean showNeeds = true;
     /** How many crafts Ctrl + click makes. */
-    int ctrlCount = 10;
+    int ctrlCount = 64;
     /** Pressing the functional key alone on a hovered item opens the wheel. */
     boolean keyOnly = false;
     /** 0 = left mouse button, 1 = right mouse button. */
@@ -71,7 +71,8 @@ final class Config {
                 if (c != null) {
                     if (c.recent == null) c.recent = new ArrayList<>();
                     if (c.counts == null) c.counts = new java.util.HashMap<>();
-                    if (c.ctrlCount < 2) c.ctrlCount = 10;
+                    // 10 was the old default; upgrade existing configs to 64
+                    if (c.ctrlCount < 2 || c.ctrlCount == 10) c.ctrlCount = 64;
                     if (c.functionalClick < 0 || c.functionalClick > 1) c.functionalClick = 1;
                     if (c.gearPosition < 0 || c.gearPosition > 3) c.gearPosition = GEAR_LEFT_TOP;
                     return c;
@@ -91,7 +92,7 @@ final class Config {
         sound = true;
         autoClose = false;
         showNeeds = true;
-        ctrlCount = 10;
+        ctrlCount = 64;
         keyOnly = false;
         functionalClick = 1;
         gearPosition = GEAR_LEFT_TOP;
