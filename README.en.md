@@ -48,7 +48,7 @@ A client-side crafting wheel for Minecraft: **Ctrl + Right-Click** an item in yo
 *   **Ctrl + right click** an item in the inventory (2×2 recipes) or at a crafting table (3×3): an octagon wheel of everything it makes.
 *   **Gold sectors** mean the resources are there; **grey sectors** mean something is missing.
 *   **Rings of 8, 16, 24 and 32 buttons** — up to 80 recipes per page. More recipes go to the next pages: use the page switcher above the wheel or the mouse wheel.
-*   **Click** crafts once, **Ctrl + click** crafts 10 times, **Shift + click** crafts as many as possible.
+*   **Click** crafts once, **Ctrl + click** crafts 64 times, **Shift + click** crafts as many as possible (in batches until resources run out or your inventory is full).
 *   **Hover a sector** for a card with the result, the ingredients as icons (green tick = enough, red = how many are missing) and the click controls drawn as mouse/key pictures.
 *   The wheel opens around the mouse and shrinks automatically to fit small windows.
 *   Close it with **Esc**, the inventory key, a click on the centre, or a click outside the wheel.
@@ -86,7 +86,7 @@ A client-side crafting wheel for Minecraft: **Ctrl + Right-Click** an item in yo
 ### Functional Key & Mod Menu
 
 *   The wheel is opened by **Ctrl + right click** by default. The functional key can be changed to another key or mouse button.
-*   **Mod Menu:** if Mod Menu is installed, open **Beezz Craft (Extended)** → **Configure**. At the top, the **Use the mod** switch turns the wheel, gear menu and craft queue off completely. Below it are the functional key, key-only mode, click button and gear position. Then a **Crafting & hints** section with the craft queue, unavailable recipes, "resources to get" and the crafting sound. The bottom row is **Reset**, **Save** and **Cancel**.
+*   **Mod Menu:** if Mod Menu is installed, open **Beezz Craft (Extended)** → **Configure**. At the top, the **Use the mod** switch turns the wheel, gear menu and craft queue off completely. Below it are the functional key, key-only mode, click button and gear position. Then the craft queue, unavailable recipes, "resources to get", the crafting sound and **Auto-close interface**. The bottom row is **Reset**, **Save** and **Cancel**.
 *   **Use only the functional key** — off by default. Hover an item and press the functional key to open the wheel without a mouse click.
 *   **Functional click** — the mouse button used together with the functional key: **Left button** or **Right button** (default: Right button).
 *   The same key bind is available in **Options → Controls → Key Binds → Beezz Craft Extended → Function key**.
@@ -99,9 +99,10 @@ The gear button opens a small panel:
 *   **Recipes you can't make** — show or hide grey sectors.
 *   **Resources to get** — show or hide the queue's shopping list.
 *   **Sound when crafting** — click sound on a craft.
+*   **Auto-close** — automatically close the floating crafting UI when crafting any item (off by default).
 *   **Key only**, **Click**, **Key** (click, then press a new key or mouse button) and **Button** (gear position). Every row has a hover tooltip.
 
-The **Ctrl count** is set in the config file (default 10). The mod remembers recently crafted items and craft counts; they are used for sorting and variant selection.
+The **Ctrl count** is set in the config file (default 64). The mod remembers recently crafted items and craft counts; they are used for sorting and variant selection.
 
 ### Languages
 
@@ -114,8 +115,8 @@ English and Russian. Textures and translations are loaded from the mod's own JAR
 | Open the crafting wheel | <code>Ctrl + right click</code> an item |
 | Open on the hovered item | <code>Functional key</code> (if "Use only the functional key" is on) |
 | Craft once | <code>Left click</code> a sector |
-| Craft 10 times | <code>Ctrl + left click</code> |
-| Craft as many as possible | <code>Shift + left click</code> |
+| Craft 64 times | <code>Ctrl + left click</code> |
+| Craft as many as possible (in batches) | <code>Shift + left click</code> |
 | Remove a queued recipe | <code>Right click</code> a sector |
 | Switch variants | <code>Mouse wheel</code> over a sector |
 | Next variant | <code>Middle click</code> a sector |
@@ -134,10 +135,11 @@ Settings are stored in `config/beezzcraft.json` and can be edited in-game from t
   "queue": false,
   "showMissing": true,
   "sound": true,
+  "autoClose": false,
   "showNeeds": true,
   "keyOnly": false,
   "functionalClick": 1,
-  "ctrlCount": 10,
+  "ctrlCount": 64,
   "recent": [],
   "counts": {}
 }
@@ -146,6 +148,7 @@ Settings are stored in `config/beezzcraft.json` and can be edited in-game from t
 *   `queue` — craft grey recipes automatically when the resources appear (off by default).
 *   `showMissing` — show grey recipes that cannot be crafted yet.
 *   `sound` — play a click sound when crafting.
+*   `autoClose` — automatically close the floating crafting UI when crafting any item (off by default).
 *   `showNeeds` — show the "resources to get" card.
 *   `keyOnly` — open the wheel by pressing the functional key alone on a hovered item (off by default).
 *   `functionalClick` — mouse button used with the functional key: `0` = left, `1` = right (default `1`).
