@@ -17,6 +17,7 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
 
 import java.lang.reflect.Field;
+import java.lang.reflect.Method;
 
 /**
  * Plays the mod in a real client: the wheel in the inventory, a hover tooltip, craft once / Shift / Ctrl, the craft
@@ -123,11 +124,12 @@ public class WheelTest implements FabricClientGameTest {
             mc.options.languageCode = LANG;
             mc.getLanguageManager().setSelected(LANG);
             mc.options.guiScale().set(3);
-            mc.resizeGui();
+            mc.resizeDisplay();
         });
         ctx.runOnClient(Minecraft::reloadResourcePacks);
         ctx.waitFor(mc -> overlay(mc) == null, 20 * 120);
         Config.get().queue = false;
+        Config.get().autoClose = false;
         Config.get().recent.clear();
         Config.get().counts.clear();
 
@@ -192,15 +194,54 @@ public class WheelTest implements FabricClientGameTest {
             ctx.waitTicks(3);
             check("Esc closes only the wheel", ctx.computeOnClient(mc -> BeezzCraft.wheel == null && BeezzCraft.screen(mc) instanceof InventoryScreen));
             wheelOn(Items.STICK);
+            // clicking a grey recipe repeatedly with the queue off must NOT open settings
+            double[] noQueueTorch = sectorOf(Items.TORCH);
+            for (int i = 0; i < 3; i++) click(noQueueTorch[0], noQueueTorch[1], LEFT);
+            check("clicking a grey recipe without queue does not open settings",
+                    ctx.computeOnClient(mc -> BeezzCraft.wheel != null && !Panel.settingsOpen()));
+            check("clicking a grey recipe without queue does not enqueue it",
+                    ctx.computeOnClient(mc -> Crafter.jobs().stream().noneMatch(j -> j.queued)));
             // the gear is hidden while the wheel is open: close the wheel, then open the settings
             ctx.getInput().pressKey(InputConstants.KEY_ESCAPE);
             ctx.waitTicks(3);
+            check("Esc closes the wheel without leaving settings open",
+                    ctx.computeOnClient(mc -> BeezzCraft.wheel == null && !Panel.settingsOpen()));
             click(16, 16, LEFT);
             shot("craft_04_settings");
             click(90, 6 + 20 + 6 + 4 + 9, LEFT);
             check("the switch turns the craft queue on", Config.get().queue);
+            int autoCloseY = ctx.computeOnClient(mc -> {
+                try {
+                    Method m = Panel.class.getDeclaredMethod("noteH");
+                    m.setAccessible(true);
+                    return 6 + 20 + 6 + 4 + 18 + (int) m.invoke(null) + 3 * 18 + 9;
+                } catch (ReflectiveOperationException e) {
+                    throw new IllegalStateException(e);
+                }
+            });
+            click(90, autoCloseY, LEFT);
+            check("the switch turns auto-close on", Config.get().autoClose);
             click(16, 16, LEFT); // close the settings
             ctx.waitTicks(8);
+            server.runCommand("give @a oak_planks 4");
+            ctx.waitTicks(5);
+            int acSticks = count(Items.STICK);
+            wheelOn(Items.OAK_PLANKS);
+            double[] acStick = sectorOf(Items.STICK);
+            click(acStick[0], acStick[1], LEFT);
+            check("auto-close closes the wheel after crafting while keeping the inventory open",
+                    ctx.computeOnClient(mc -> BeezzCraft.wheel == null && BeezzCraft.screen(mc) instanceof InventoryScreen));
+            waitCount(Items.STICK, acSticks + 4);
+            check("auto-close still finishes crafting the item: " + acSticks + " -> " + count(Items.STICK),
+                    count(Items.STICK) == acSticks + 4);
+            ctx.runOnClient(mc -> Config.get().autoClose = false);
+            wheelOn(Items.OAK_PLANKS);
+            acStick = sectorOf(Items.STICK);
+            click(acStick[0], acStick[1], LEFT);
+            check("with auto-close off, the wheel stays open after crafting",
+                    ctx.computeOnClient(mc -> BeezzCraft.wheel != null));
+            ctx.getInput().pressKey(InputConstants.KEY_ESCAPE);
+            ctx.waitTicks(3);
             wheelOn(Items.STICK);
             double[] torch = sectorOf(Items.TORCH);
             cursor(torch[0], torch[1]);
@@ -259,9 +300,9 @@ public class WheelTest implements FabricClientGameTest {
             BlockPos pos = ctx.computeOnClient(mc -> mc.player.blockPosition().north(2));
             server.runCommand("setblock " + pos.getX() + " " + pos.getY() + " " + pos.getZ() + " crafting_table");
             ctx.waitTicks(10);
-            ctx.getInput().lookAt(pos);
+            ctx.runOnClient(mc -> lookAt(mc, pos));
             ctx.waitTicks(5);
-            ctx.getInput().pressKey(mc -> mc.keyUse);
+            ctx.getInput().pressMouse(RIGHT);
             ctx.waitForScreen(CraftingScreen.class);
             wheelOn(Items.IRON_INGOT);
             double[] pick = sectorOf(Items.IRON_PICKAXE);
@@ -335,9 +376,19 @@ public class WheelTest implements FabricClientGameTest {
             ctx.setScreen(() -> null);
         }
         Config.get().queue = false;
+        Config.get().autoClose = false;
         Config.get().recent.clear();
         Config.get().save();
         BeezzCraft.LOG.info("BeezzCraft test: all steps done");
+    }
+
+    private static void lookAt(Minecraft mc, BlockPos pos) {
+        var eye = mc.player.getEyePosition();
+        var target = net.minecraft.world.phys.Vec3.atCenterOf(pos);
+        double dx = target.x - eye.x, dy = target.y - eye.y, dz = target.z - eye.z;
+        double flat = Math.sqrt(dx * dx + dz * dz);
+        mc.player.setYRot((float) (Math.toDegrees(Math.atan2(dz, dx)) - 90.0));
+        mc.player.setXRot((float) -Math.toDegrees(Math.atan2(dy, flat)));
     }
 
     /** The loading overlay: mc.gui.overlay() since 26.2, mc.getOverlay() in 26.1. */
