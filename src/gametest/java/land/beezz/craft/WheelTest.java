@@ -171,7 +171,8 @@ public class WheelTest implements FabricClientGameTest {
             cursor(table[0], table[1]);
             shot("craft_02_hover_tooltip");
 
-            // 2) click crafts once, Ctrl ten times, Shift as much as possible
+            // 2) click crafts once, Ctrl 64 times, Shift as much as possible (across batches)
+            check("Ctrl default count is 64", Config.get().ctrlCount == 64);
             String before = order();
             int sticks = count(Items.STICK);
             double[] stick = sectorOf(Items.STICK);
@@ -207,6 +208,42 @@ public class WheelTest implements FabricClientGameTest {
             ctx.getInput().releaseShift();
             ctx.waitFor(mc -> mc.player.getInventory().countItem(Items.OAK_PLANKS) <= 1, 100);
             check("Shift + click uses up the planks: " + planks + " -> " + count(Items.OAK_PLANKS), count(Items.OAK_PLANKS) <= 1);
+            // Shift ("all") must craft past one 64-craft batch in multiple ticks
+            server.runCommand("give @a oak_planks 300");
+            ctx.waitTicks(5);
+            int tablesBefore = count(Items.CRAFTING_TABLE);
+            int planks300 = count(Items.OAK_PLANKS);
+            int expectedTables = planks300 / 4;
+            int expectedLeft = planks300 % 4;
+            table = sectorOf(Items.CRAFTING_TABLE);
+            cursor(table[0], table[1]);
+            ctx.getInput().holdShift();
+            ctx.getInput().pressMouse(LEFT);
+            ctx.getInput().releaseShift();
+            ctx.waitFor(mc -> mc.player.getInventory().countItem(Items.CRAFTING_TABLE) >= tablesBefore + expectedTables
+                    && Crafter.jobs().isEmpty(), 120);
+            check("Shift + click crafts ALL crafting tables across batches (" + expectedTables + "): "
+                    + count(Items.CRAFTING_TABLE) + ", planks left=" + count(Items.OAK_PLANKS),
+                    count(Items.CRAFTING_TABLE) == tablesBefore + expectedTables && count(Items.OAK_PLANKS) == expectedLeft);
+            server.runCommand("clear @a crafting_table");
+            ctx.waitTicks(3);
+            // Ctrl ("×64") crafts up to 64 times when enough planks exist
+            server.runCommand("give @a oak_planks 132");
+            ctx.waitTicks(5);
+            int planks132 = count(Items.OAK_PLANKS);
+            int sticksBefore64 = count(Items.STICK);
+            stick = sectorOf(Items.STICK);
+            cursor(stick[0], stick[1]);
+            ctx.getInput().holdControl();
+            ctx.getInput().pressMouse(LEFT);
+            ctx.getInput().releaseControl();
+            ctx.waitFor(mc -> mc.player.getInventory().countItem(Items.STICK) >= sticksBefore64 + 64 * 4
+                    && Crafter.jobs().isEmpty(), 60);
+            check("Ctrl + click crafts 64 times: " + sticksBefore64 + " -> " + count(Items.STICK)
+                    + ", planks left=" + count(Items.OAK_PLANKS),
+                    count(Items.STICK) == sticksBefore64 + 64 * 4 && count(Items.OAK_PLANKS) == planks132 - 128);
+            server.runCommand("clear @a oak_planks");
+            ctx.waitTicks(3);
             shot("craft_03_after_crafting");
 
             // 3) the gear and the craft queue: a torch needs coal we don't have yet
@@ -274,13 +311,13 @@ public class WheelTest implements FabricClientGameTest {
             ctx.waitTicks(3);
             ctx.getInput().pressMouse(LEFT);
             ctx.waitTicks(5);
-            check("the same recipe queued again adds up on one line: Ctrl + 2 clicks = ×12",
+            check("the same recipe queued again adds up on one line: Ctrl + 2 clicks = ×66",
                     ctx.computeOnClient(mc -> Crafter.jobs().stream().filter(j -> j.queued).count() == 1
-                            && Crafter.jobs().stream().anyMatch(j -> j.queued && j.left == 12)));
+                            && Crafter.jobs().stream().anyMatch(j -> j.queued && j.left == 66)));
             shot("craft_06_queued");
             int coalMissing = ctx.computeOnClient(mc -> Needs.of(mc.player, mc.player.inventoryMenu).stream()
                     .filter(n -> n.icon().is(Items.COAL) || n.icon().is(Items.CHARCOAL)).mapToInt(Needs.Item::missing).sum());
-            check("what to get: 12 coal for the 12 queued torches (" + coalMissing + ")", coalMissing == 12);
+            check("what to get: 66 coal for the 66 queued torches (" + coalMissing + ")", coalMissing == 66);
             ctx.getInput().pressKey(InputConstants.KEY_ESCAPE);
             ctx.waitTicks(3);
             shot("craft_06b_needs_in_inventory");
@@ -290,8 +327,8 @@ public class WheelTest implements FabricClientGameTest {
             server.runCommand("give @a coal 2");
             waitCount(Items.TORCH, 8);
             check("queued torches crafted by themselves once coal came: " + count(Items.TORCH), count(Items.TORCH) == 8);
-            check("what the coal could not cover stays queued: ×10 left",
-                    ctx.computeOnClient(mc -> Crafter.jobs().stream().anyMatch(j -> j.queued && j.left == 10)));
+            check("what the coal could not cover stays queued: ×64 left",
+                    ctx.computeOnClient(mc -> Crafter.jobs().stream().anyMatch(j -> j.queued && j.left == 64)));
             ctx.waitTicks(10);
             shot("craft_07_queue_hud");
             ctx.runOnClient(mc -> Crafter.clear());
@@ -477,11 +514,11 @@ public class WheelTest implements FabricClientGameTest {
                 check("restore defaults resets key-only mode", !temp.keyOnly);
                 check("restore defaults resets the functional click", temp.functionalClick == 1);
                 check("restore defaults resets the other settings", !temp.queue && temp.showMissing
-                        && temp.showNeeds && temp.sound && !temp.autoClose && temp.ctrlCount == 10);
+                        && temp.showNeeds && temp.sound && !temp.autoClose && temp.ctrlCount == 64);
                 save.invoke(screen);
                 Config live = Config.get();
                 check("save applies the reset settings", !live.queue && live.showMissing && live.showNeeds
-                        && live.sound && !live.autoClose && live.ctrlCount == 10 && !live.keyOnly && live.functionalClick == 1);
+                        && live.sound && !live.autoClose && live.ctrlCount == 64 && !live.keyOnly && live.functionalClick == 1);
                 check("restore defaults resets the functional key",
                         BeezzCraftKeys.MODIFIER.saveString().equals("key.keyboard.left.control"));
             } catch (ReflectiveOperationException e) {
