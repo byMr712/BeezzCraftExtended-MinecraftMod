@@ -149,6 +149,7 @@ public class WheelTest implements FabricClientGameTest {
         ctx.runOnClient(Minecraft::reloadResourcePacks);
         ctx.waitFor(mc -> overlay(mc) == null, 20 * 120);
         Config.get().queue = false;
+        Config.get().autoClose = false;
         Config.get().recent.clear();
         Config.get().counts.clear();
 
@@ -213,15 +214,54 @@ public class WheelTest implements FabricClientGameTest {
             ctx.waitTicks(3);
             check("Esc closes only the wheel", ctx.computeOnClient(mc -> BeezzCraft.wheel == null && BeezzCraft.screen(mc) instanceof InventoryScreen));
             wheelOn(Items.STICK);
+            // clicking a grey recipe repeatedly with the queue off must NOT open settings
+            double[] noQueueTorch = sectorOf(Items.TORCH);
+            for (int i = 0; i < 3; i++) click(noQueueTorch[0], noQueueTorch[1], LEFT);
+            check("clicking a grey recipe without queue does not open settings",
+                    ctx.computeOnClient(mc -> BeezzCraft.wheel != null && !Panel.settingsOpen()));
+            check("clicking a grey recipe without queue does not enqueue it",
+                    ctx.computeOnClient(mc -> Crafter.jobs().stream().noneMatch(j -> j.queued)));
             // the gear is hidden while the wheel is open: close the wheel, then open the settings
             ctx.getInput().pressKey(InputConstants.KEY_ESCAPE);
             ctx.waitTicks(3);
+            check("Esc closes the wheel without leaving settings open",
+                    ctx.computeOnClient(mc -> BeezzCraft.wheel == null && !Panel.settingsOpen()));
             click(16, 16, LEFT);
             shot("craft_04_settings");
             click(90, 6 + 20 + 6 + 4 + 9, LEFT);
             check("the switch turns the craft queue on", Config.get().queue);
+            int autoCloseY = ctx.computeOnClient(mc -> {
+                try {
+                    Method m = Panel.class.getDeclaredMethod("noteH");
+                    m.setAccessible(true);
+                    return 6 + 20 + 6 + 4 + 18 + (int) m.invoke(null) + 3 * 18 + 9;
+                } catch (ReflectiveOperationException e) {
+                    throw new IllegalStateException(e);
+                }
+            });
+            click(90, autoCloseY, LEFT);
+            check("the switch turns auto-close on", Config.get().autoClose);
             click(16, 16, LEFT); // close the settings
             ctx.waitTicks(8);
+            server.runCommand("give @a oak_planks 4");
+            ctx.waitTicks(5);
+            int acSticks = count(Items.STICK);
+            wheelOn(Items.OAK_PLANKS);
+            double[] acStick = sectorOf(Items.STICK);
+            click(acStick[0], acStick[1], LEFT);
+            check("auto-close closes the wheel after crafting while keeping the inventory open",
+                    ctx.computeOnClient(mc -> BeezzCraft.wheel == null && BeezzCraft.screen(mc) instanceof InventoryScreen));
+            waitCount(Items.STICK, acSticks + 4);
+            check("auto-close still finishes crafting the item: " + acSticks + " -> " + count(Items.STICK),
+                    count(Items.STICK) == acSticks + 4);
+            ctx.runOnClient(mc -> Config.get().autoClose = false);
+            wheelOn(Items.OAK_PLANKS);
+            acStick = sectorOf(Items.STICK);
+            click(acStick[0], acStick[1], LEFT);
+            check("with auto-close off, the wheel stays open after crafting",
+                    ctx.computeOnClient(mc -> BeezzCraft.wheel != null));
+            ctx.getInput().pressKey(InputConstants.KEY_ESCAPE);
+            ctx.waitTicks(3);
             wheelOn(Items.STICK);
             double[] torch = sectorOf(Items.TORCH);
             cursor(torch[0], torch[1]);
@@ -394,6 +434,7 @@ public class WheelTest implements FabricClientGameTest {
         configScreenTest();
         ctx.runOnClient(mc -> {
             Config.get().queue = false;
+            Config.get().autoClose = false;
             Config.get().recent.clear();
             Config.get().save();
         });
@@ -430,16 +471,17 @@ public class WheelTest implements FabricClientGameTest {
                 temp.showMissing = false;
                 temp.showNeeds = false;
                 temp.sound = false;
+                temp.autoClose = true;
                 temp.ctrlCount = 3;
                 restore.invoke(screen);
                 check("restore defaults resets key-only mode", !temp.keyOnly);
                 check("restore defaults resets the functional click", temp.functionalClick == 1);
                 check("restore defaults resets the other settings", !temp.queue && temp.showMissing
-                        && temp.showNeeds && temp.sound && temp.ctrlCount == 10);
+                        && temp.showNeeds && temp.sound && !temp.autoClose && temp.ctrlCount == 10);
                 save.invoke(screen);
                 Config live = Config.get();
                 check("save applies the reset settings", !live.queue && live.showMissing && live.showNeeds
-                        && live.sound && live.ctrlCount == 10 && !live.keyOnly && live.functionalClick == 1);
+                        && live.sound && !live.autoClose && live.ctrlCount == 10 && !live.keyOnly && live.functionalClick == 1);
                 check("restore defaults resets the functional key",
                         BeezzCraftKeys.MODIFIER.saveString().equals("key.keyboard.left.control"));
             } catch (ReflectiveOperationException e) {
