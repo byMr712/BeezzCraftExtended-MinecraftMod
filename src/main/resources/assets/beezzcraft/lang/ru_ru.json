@@ -87,5 +87,9 @@
   "beezzcraft.config.reset.button": "Сброс",
   "beezzcraft.config.save": "Сохранить",
   "beezzcraft.config.cancel": "Отмена",
-  "beezzcraft.config.key.press.tip": "Esc — отмена."
+  "beezzcraft.config.key.press.tip": "Esc — отмена.",
+  "beezzcraft.set.auto_close": "Автозакрытие",
+  "beezzcraft.config.auto_close": "Автоматически закрывать интерфейс",
+  "beezzcraft.config.auto_close.tip1": "При крафте любого предмета",
+  "beezzcraft.config.auto_close.tip2": "плавающий интерфейс крафта будет сам закрываться."
 }
