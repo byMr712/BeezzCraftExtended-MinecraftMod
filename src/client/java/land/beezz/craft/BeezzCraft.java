@@ -22,7 +22,7 @@ import java.util.List;
 
 /**
  * BeezzCraft: in the inventory or at a crafting table, the functional key + click on an item opens an octagon wheel of what can
- * be crafted from it. Click crafts once, Shift + click as much as possible, Ctrl + click ten times; clicking a grey
+ * be crafted from it. Click crafts once, Shift + click as much as possible, Ctrl + click 64 times; clicking a grey
  * recipe puts it in the craft queue (when switched on behind the gear).
  * <p>
  * Loader-agnostic: both the Fabric entrypoint and the NeoForge entrypoint call {@link #init()}; the game hooks are
