@@ -6,6 +6,7 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
+import net.minecraft.client.gui.screens.inventory.CreativeModeInventoryScreen;
 import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
@@ -359,12 +360,12 @@ final class Wheel {
         int count = ctrl ? Config.get().ctrlCount : 1;
         if (o.craftable) {
             Crafter.craft(o, count, shift);
+            if (Config.get().autoClose && !(screen instanceof CreativeModeInventoryScreen)) return false;
         } else if (Config.get().queue) {
             Crafter.enqueue(o, count, shift);
             Minecraft.getInstance().player.sendOverlayMessage(Tr.t("beezzcraft.added", o.result.getHoverName()).withStyle(ChatFormatting.AQUA));
         } else {
             Minecraft.getInstance().player.sendOverlayMessage(Tr.t("beezzcraft.noqueue").withStyle(ChatFormatting.GRAY));
-            Panel.openSettings(); // show where the queue is switched on
         }
         refreshIn = 3;
         return true;
