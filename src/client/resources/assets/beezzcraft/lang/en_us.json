@@ -87,5 +87,9 @@
   "beezzcraft.config.reset.button": "Reset",
   "beezzcraft.config.save": "Save",
   "beezzcraft.config.cancel": "Cancel",
-  "beezzcraft.config.key.press.tip": "Esc cancels."
+  "beezzcraft.config.key.press.tip": "Esc cancels.",
+  "beezzcraft.set.auto_close": "Auto-close",
+  "beezzcraft.config.auto_close": "Auto-close interface",
+  "beezzcraft.config.auto_close.tip1": "When crafting any item,",
+  "beezzcraft.config.auto_close.tip2": "the floating crafting UI will close automatically."
 }
