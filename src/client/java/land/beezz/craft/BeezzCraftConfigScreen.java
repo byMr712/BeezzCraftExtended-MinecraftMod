@@ -124,6 +124,14 @@ public final class BeezzCraftConfigScreen extends Screen {
                 },
                 () -> lines("beezzcraft.config.sound.tip1", "beezzcraft.config.sound.tip2")));
 
+        addRenderableWidget(new ConfigButton(x, y + row * 5, 320, 20,
+                toggle("beezzcraft.config.auto_close", temp.autoClose),
+                () -> {
+                    temp.autoClose = !temp.autoClose;
+                    rebuildWidgets();
+                },
+                () -> lines("beezzcraft.config.auto_close.tip1", "beezzcraft.config.auto_close.tip2")));
+
         int bottom = this.height - 28;
         addRenderableWidget(new ConfigButton(centerX - 155, bottom, 100, 20,
                 Tr.t("beezzcraft.config.reset.button"),
