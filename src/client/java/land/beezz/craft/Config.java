@@ -27,6 +27,8 @@ final class Config {
     boolean showMissing = true;
     /** Click sound when something is crafted. */
     boolean sound = true;
+    /** Close the floating crafting wheel automatically after crafting any item. */
+    boolean autoClose = false;
     /** Show what the craft queue still needs (in the inventory and on the screen while playing). */
     boolean showNeeds = true;
     /** How many crafts Ctrl + click makes. */
@@ -87,6 +89,7 @@ final class Config {
         queue = false;
         showMissing = true;
         sound = true;
+        autoClose = false;
         showNeeds = true;
         ctrlCount = 10;
         keyOnly = false;
@@ -106,6 +109,7 @@ final class Config {
         queue = o.queue;
         showMissing = o.showMissing;
         sound = o.sound;
+        autoClose = o.autoClose;
         showNeeds = o.showNeeds;
         ctrlCount = o.ctrlCount;
         keyOnly = o.keyOnly;
