@@ -49,6 +49,8 @@ final class Crafter {
         boolean all;
         /** Waits for resources instead of giving up. */
         final boolean queued;
+        /** True once at least one batch has been crafted (so running out afterwards finishes silently). */
+        boolean started;
 
         Job(Recipes.Option o, int count, boolean all, boolean queued) {
             this.option = o;
@@ -148,7 +150,7 @@ final class Crafter {
         if (current == null) return;
         Recipes.Option o = current.option;
         if (!Recipes.canCraft(player, crafting, o)) {
-            finish(player, current.queued ? null : Tr.t("beezzcraft.missing", current.result.getHoverName()));
+            finish(player, current.queued || current.started ? null : Tr.t("beezzcraft.missing", current.result.getHoverName()));
             return;
         }
         if (player.getInventory().getFreeSlot() < 0 && !hasRoomFor(player, current.result)) {
@@ -173,10 +175,14 @@ final class Crafter {
             finish(player, Tr.t("beezzcraft.missing", current.result.getHoverName()));
             return;
         }
-        Config.get().crafted(o.itemId());
+        if (!current.started) {
+            Config.get().crafted(o.itemId());
+            current.started = true;
+        }
         if (Config.get().sound) mc.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK));
         current.left -= times;
-        if (current.all || current.left <= 0 || !current.queued) jobs.remove(current); // a click does what it can, once
+        // Shift ("all") and multi-batch jobs keep running across ticks until resources run out or the inventory fills.
+        if (!current.all && current.left <= 0) jobs.remove(current);
         current = null;
         cooldown = 2;
     }
