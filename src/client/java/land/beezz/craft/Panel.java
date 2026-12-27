@@ -26,8 +26,8 @@ final class Panel {
 
     private Panel() {}
 
-    static void openSettings() {
-        settings = true;
+    static boolean settingsOpen() {
+        return settings;
     }
 
     static void close() {
@@ -109,6 +109,9 @@ final class Panel {
         rows.add(new Toggle(new ItemStack(Items.NOTE_BLOCK), Tr.t("beezzcraft.set.sound"), c.sound,
                 () -> c.sound = !c.sound,
                 tips("beezzcraft.config.sound.tip1", "beezzcraft.config.sound.tip2")));
+        rows.add(new Toggle(new ItemStack(Items.OAK_DOOR), Tr.t("beezzcraft.set.auto_close"), c.autoClose,
+                () -> c.autoClose = !c.autoClose,
+                tips("beezzcraft.config.auto_close.tip1", "beezzcraft.config.auto_close.tip2")));
         rows.add(new Toggle(new ItemStack(Items.NAME_TAG), Tr.t("beezzcraft.set.key_only"), c.keyOnly,
                 () -> c.keyOnly = !c.keyOnly,
                 tips("beezzcraft.config.key_only.line1", "beezzcraft.config.key_only.line2",
